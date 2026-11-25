@@ -1,40 +1,43 @@
-# LVB Pulse — La Voute Beauty Academy LLC
+# No Empty Cup (NEC) — Premium Membership & Wellness Booking Platform
 
-**Client Demonstration Edition** — Interactive academy operations platform for La Voute Beauty Academy (City Terrace, Los Angeles, California).
+An editorial luxury wellness membership club and independent practitioner booking platform built for the United Kingdom market.
 
-## Key Capabilities
+## ✨ Highlights
+- **Cinematic Homepage**: Looping ambient wellness video hero, Cormorant Garamond editorial typography, philosophy narrative, and interactive practitioner showcase.
+- **Independent Practitioner Network**: 8 verified practitioners across London, Bath, Edinburgh, Cambridge, and Surrey with independent schedules.
+- **Membership Eligibility Gate**: Enforces booking authorization across all states (`ACTIVE`, `PAST_DUE`, `CANCELLED`, `EXPIRED`, `PENDING`).
+- **Interactive Multi-Step Booking**: Month-navigating calendar, live slot reservation, and instant slot-locking that prevents double bookings.
+- **Complete Portal Ecosystem**:
+  - **Member Portal**: Sarah Mitchell demo persona, upcoming sessions, cancellation with slot release, membership & billing management, notification centre with 24h reminder simulation.
+  - **Provider Portal**: Olivia Hart demo persona, weekly schedule management (add/remove slots, toggle working days with real-time public synchronization), appointment completion, and profile editor.
+  - **Administration Suite**: 8 real-time platform KPIs, Recharts data visualisations (growth, modality demand, payment health), member search and status override, provider toggle, and booking management.
+  - **Demo Control Centre**: Floating bottom-right panel to simulate payment failures, payment recoveries, member status overrides, and system resets.
+  - **Production Architecture Explainer**: Interactive modal explaining the commercial integration with Stripe, authoritative membership ledgers, and third-party scheduling APIs.
 
-- **Public Landing Experience (`/`)**: Branded initial loader, editorial hero, 4-pillar operational overview, interactive 5-stage money loop, role explorer, and live preview driven by shared application state.
-- **Role-Based Access Simulation (`/app`)**: 6 demo identities across 4 operational roles (`Owner`, `Instructor`, `Telemarketing`, `Staff`) with centralized RBAC guards and persistent identity/language switching.
-- **Core Financial Engine (Phase 1)**:
-  - Dynamic weekly due calculation: `due_w = (total - deposit - paid_before_week_w) / (weeks - w + 1)`
-  - Fixed weekly payment plan overrides & behind-schedule calculations (Owner-only)
-  - Sequential `LVB-000XX` receipt numbering & branded Navy/Gold/Ivory PDF receipts
-  - Mobile-first Class Log (`P / A / C / E` one-tap attendance + inline collection)
-  - Instructor Cash Handoff submission, Owner physical cash verification, variance flagging, and entry locking
-  - Owner Dashboard, Accounting, Reconciliation, Daily Cash Report, and Reporting Center (PDF & CSV exports)
-- **Studio Operations (Phase 2)**:
-  - Missed Classes lifecycle (`Open → Scheduled → Completed → Owner Cleared`)
-  - Studio Tours booking, show rate, and enrollment conversion
-  - 101-product Inventory across 5 categories with `Order Now (≤5)` / `Reorder Soon (<10)` thresholds, China & Legacy Nails lead-time warnings, Owner valuation, and Counts-Only view for Instructors/Staff
-  - Weekly Reports (private to sender + Owner management), Open Tasks, Owner Open Projects, Monthly Calendar (with hidden Owner-only meetings), Suggestions, Documents & Receipts, and Team & Access (including configurable Telemarketing balance policy).
-- **Full English & Spanish Support**: Centralized EN/ES translation dictionary across the entire application and PDF exports.
+## 🛠️ Tech Stack
+- React 19 + TypeScript
+- Vite 8 + Tailwind CSS v4
+- React Router v7
+- Lucide React
+- Recharts
+- Canvas Confetti
 
-## Local Development
-
+## 🚀 Local Development
 ```bash
+# Install dependencies
 npm install
+
+# Start local development server
 npm run dev
-npm test
+
+# Run automated PRD scenario verification
+node --experimental-strip-types test-scenarios.mjs
+
+# Build for production
 npm run build
 ```
 
-## Netlify Deployment
-
-Configured automatically via `netlify.toml`, `.nvmrc` (Node 20), and `public/_redirects`:
-
-- **Build command**: `npm run build`
-- **Publish directory**: `dist`
-- **SPA routing**: All routes redirect to `/index.html` (`200`)
-
-> **Architecture Note**: This demonstration edition simulates roles and persistence locally in the browser (`localStorage`). Production deployment requires real authentication, server-side authorization, database row-level security, immutable audit trails, server-locked cash records, and automated encrypted backups.
+## 🌐 Netlify Deployment
+This repository is pre-configured for seamless Netlify deployment with:
+- `netlify.toml` configuring the build command (`npm run build`), publish directory (`dist`), and SPA redirect rules.
+- `public/_redirects` ensuring direct URL access and page refreshes work smoothly without 404 errors.
