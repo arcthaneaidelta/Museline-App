@@ -1,115 +1,223 @@
-import React from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
-import { Navbar } from '../components/common/Navbar';
-import { Footer } from '../components/common/Footer';
-import {
-  LayoutDashboard,
-  Users,
-  Sparkles,
-  Calendar,
-  CreditCard,
-  Activity,
-  ShieldCheck,
+import React, { useState } from 'react';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
+import { useStore } from '../store/useStore';
+import { BrandLogo } from '../components/common/BrandLogo';
+import { ToastContainer } from '../components/common/ToastContainer';
+import { DemoSwitcher } from '../components/common/DemoSwitcher';
+import { 
+  LayoutDashboard, 
+  Users, 
+  Wrench, 
+  Calendar, 
+  ClipboardList, 
+  HardHat, 
+  FileText, 
+  ShieldCheck, 
+  CreditCard, 
+  Settings, 
+  Search, 
+  Bell, 
+  LogOut, 
+  Menu, 
+  X,
+  ExternalLink
 } from 'lucide-react';
 
 export const AdminLayout: React.FC = () => {
+  const { setRole, activities, companySettings } = useStore();
   const location = useLocation();
+  const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [globalSearch, setGlobalSearch] = useState('');
 
-  const navItems = [
-    { label: 'Overview & KPIs', path: '/admin', icon: LayoutDashboard },
-    { label: 'Member Management', path: '/admin/members', icon: Users },
-    { label: 'Provider Management', path: '/admin/providers', icon: Sparkles },
-    { label: 'Booking Management', path: '/admin/bookings', icon: Calendar },
-    { label: 'Membership Statuses', path: '/admin/memberships', icon: CreditCard },
-    { label: 'Payment Activity', path: '/admin/payments', icon: CreditCard },
-    { label: 'System Timeline', path: '/admin/activity', icon: Activity },
+  const adminNav = [
+    { label: 'Overview', path: '/admin', icon: LayoutDashboard },
+    { label: 'Customers', path: '/admin/customers', icon: Users },
+    { label: 'Services & Pricing', path: '/admin/services', icon: Wrench, highlight: true },
+    { label: 'Bookings', path: '/admin/bookings', icon: Calendar },
+    { label: 'Work Orders', path: '/admin/work-orders', icon: ClipboardList },
+    { label: 'Technicians', path: '/admin/technicians', icon: HardHat },
+    { label: 'Estimates', path: '/admin/estimates', icon: FileText },
+    { label: 'Subscriptions', path: '/admin/subscriptions', icon: ShieldCheck },
+    { label: 'Payments', path: '/admin/payments', icon: CreditCard },
+    { label: 'Settings', path: '/admin/settings', icon: Settings },
   ];
 
+  const handleSignOut = () => {
+    setRole('guest');
+    navigate('/');
+  };
+
   return (
-    <div className="bg-[#F7F5EF] min-h-screen text-[#30332E] flex flex-col">
-      <Navbar />
-
-      <main className="flex-1 pt-24 pb-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Admin Header Banner */}
-          <div className="mb-6 p-4 bg-[#243B32] text-white rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center border border-[#D9C9A9]">
-                <ShieldCheck className="w-5 h-5 text-[#D9C9A9]" />
-              </div>
-              <div>
-                <div className="flex items-center space-x-2">
-                  <h2 className="font-serif text-lg font-medium text-white">
-                    Platform Administration Suite
-                  </h2>
-                  <span className="text-[10px] bg-[#D9C9A9] text-[#243B32] font-bold px-2 py-0.5 rounded uppercase">
-                    Central Management
-                  </span>
-                </div>
-                <p className="text-xs text-[#A6B19E]">
-                  Authoritative membership status control, provider scheduling, and booking oversight.
-                </p>
-              </div>
-            </div>
-
-            <div className="text-xs text-[#A6B19E] bg-white/10 px-3 py-1.5 rounded-lg border border-white/10">
-              Live Interconnected State
-            </div>
+    <div className="min-h-screen bg-stone-light/20 flex flex-col md:flex-row text-charcoal font-sans">
+      
+      {/* Desktop Left Sidebar */}
+      <aside className="hidden md:flex flex-col w-64 bg-charcoal text-stone-light p-4 justify-between flex-shrink-0 border-r border-charcoal/80">
+        <div className="space-y-6">
+          <div className="px-2 py-1 flex items-center justify-between border-b border-white/10 pb-4">
+            <BrandLogo variant="light" size="sm" showTagline={false} />
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-forest px-2 py-0.5 rounded text-sand">
+              Operations
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Sidebar (3 cols) */}
-            <aside className="lg:col-span-3 bg-white p-5 rounded-2xl border border-[#EFECE3] shadow-sm space-y-6 sticky top-24">
-              <span className="text-[10px] uppercase font-bold tracking-wider text-[#747E68]">
-                Management Areas
-              </span>
+          <nav className="space-y-1">
+            {adminNav.map((item) => {
+              const Icon = item.icon;
+              const isActive = item.path === '/admin' 
+                ? location.pathname === '/admin' 
+                : location.pathname.startsWith(item.path);
 
-              <nav className="space-y-1">
-                {navItems.map((item) => {
-                  const Icon = item.icon;
-                  const isActive =
-                    item.path === '/admin'
-                      ? location.pathname === '/admin'
-                      : location.pathname.startsWith(item.path);
-
-                  return (
-                    <Link
-                      key={item.path}
-                      to={item.path}
-                      className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-all ${
-                        isActive
-                          ? 'bg-[#243B32] text-white shadow-sm'
-                          : 'text-[#30332E] hover:bg-[#F7F5EF] hover:text-[#243B32]'
-                      }`}
-                    >
-                      <Icon
-                        className={`w-4 h-4 ${
-                          isActive ? 'text-[#D9C9A9]' : 'text-[#747E68]'
-                        }`}
-                      />
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div className="pt-4 border-t border-[#EFECE3] text-xs text-[#747E68] space-y-2">
-                <p className="font-semibold text-[#243B32]">State Synchronization</p>
-                <p className="text-[11px] leading-relaxed">
-                  Status changes made here dynamically alter the Member Portal and enforce/restore calendar booking eligibility in real time.
-                </p>
-              </div>
-            </aside>
-
-            {/* Content (9 cols) */}
-            <div className="lg:col-span-9">
-              <Outlet />
-            </div>
-          </div>
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`flex items-center gap-3 px-3 py-2 rounded-brand text-xs font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-forest text-porcelain shadow-sm'
+                      : 'text-stone-light/80 hover:text-white hover:bg-white/10'
+                  }`}
+                >
+                  <Icon className="w-4 h-4 flex-shrink-0" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
         </div>
-      </main>
 
-      <Footer />
+        {/* Admin User Info */}
+        <div className="pt-4 border-t border-white/10 space-y-3">
+          <div className="flex items-center gap-2.5 px-2">
+            <div className="w-8 h-8 rounded-full bg-forest flex items-center justify-center text-sand font-bold text-xs">
+              VV
+            </div>
+            <div className="min-w-0 flex-1">
+              <div className="text-xs font-bold text-porcelain truncate">
+                Victor Vance
+              </div>
+              <div className="text-[10px] text-stone-light/60 truncate">
+                Operations Director
+              </div>
+            </div>
+          </div>
+
+          <button
+            onClick={handleSignOut}
+            className="w-full flex items-center justify-center gap-1.5 py-1.5 text-xs text-stone-light/60 hover:text-status-warning transition-colors rounded hover:bg-white/5"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Exit Operations</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Mobile Top Bar */}
+      <div className="md:hidden bg-charcoal text-porcelain p-4 flex items-center justify-between sticky top-0 z-20">
+        <BrandLogo variant="light" size="sm" />
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="p-1.5 text-porcelain hover:bg-white/10 rounded"
+        >
+          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden fixed inset-x-0 top-[57px] bg-charcoal text-stone-light border-b border-white/10 p-5 z-20 space-y-2 animate-in slide-in-from-top-2">
+          {adminNav.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center gap-3 px-3 py-2 rounded text-xs font-semibold hover:bg-white/10"
+              >
+                <Icon className="w-4 h-4 text-sand" />
+                <span>{item.label}</span>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+
+      {/* Main Administrative Workplace */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
+        
+        {/* Top Operations Header */}
+        <header className="bg-white border-b border-stone-light px-6 py-3.5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 flex-1 max-w-md">
+            <div className="relative w-full">
+              <Search className="w-4 h-4 text-charcoal-muted absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                placeholder="Search customers, booking #, work orders..."
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch(e.target.value)}
+                className="w-full pl-9 pr-3 py-1.5 text-xs rounded-brand border border-stone-light focus:outline-none focus:border-forest text-charcoal placeholder-charcoal-muted bg-porcelain"
+              />
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4 text-xs">
+            <span className="hidden sm:inline text-charcoal-secondary font-medium">
+              Thursday, November 26, 2026 • CA Hub
+            </span>
+
+            {/* Notifications */}
+            <div className="relative">
+              <button
+                onClick={() => setNotificationsOpen(!notificationsOpen)}
+                className="p-1.5 rounded hover:bg-porcelain text-charcoal-secondary transition-colors relative"
+                aria-label="Alerts"
+              >
+                <Bell className="w-4 h-4" />
+                <span className="w-2 h-2 rounded-full bg-forest absolute top-1 right-1" />
+              </button>
+
+              {notificationsOpen && (
+                <div className="absolute right-0 top-9 w-80 bg-white rounded-brand-lg shadow-modal border border-stone-light p-4 z-30 space-y-2 animate-in fade-in-50">
+                  <div className="flex items-center justify-between pb-2 border-b border-stone-light font-bold text-xs text-charcoal">
+                    <span>Operations Notifications</span>
+                    <button onClick={() => setNotificationsOpen(false)} className="text-[10px] text-charcoal-muted">
+                      Close
+                    </button>
+                  </div>
+                  <div className="space-y-2 max-h-56 overflow-y-auto text-xs">
+                    {activities.map((act) => (
+                      <div key={act.id} className="p-2 rounded bg-porcelain">
+                        <div className="font-semibold text-charcoal">{act.title}</div>
+                        <div className="text-[11px] text-charcoal-secondary">{act.description}</div>
+                        <div className="text-[10px] text-charcoal-muted mt-0.5">{act.timestamp}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/"
+              target="_blank"
+              className="hidden lg:flex items-center gap-1 text-xs font-semibold text-forest hover:underline"
+            >
+              <span>View Public Site</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </header>
+
+        {/* Page Content */}
+        <main className="flex-1 p-6 md:p-8 max-w-7xl mx-auto w-full space-y-8">
+          <Outlet />
+        </main>
+      </div>
+
+      <ToastContainer />
+      <DemoSwitcher />
     </div>
   );
 };

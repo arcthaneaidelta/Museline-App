@@ -1,117 +1,106 @@
-import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { DemoProvider } from './context/DemoContext';
+import React, { useState } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { useStore } from './store/useStore';
 import { LoadingScreen } from './components/common/LoadingScreen';
-import { DemoControlPanel } from './components/common/DemoControlPanel';
-import { ToastContainer } from './components/common/ToastContainer';
+
+// Layouts
+import { PublicLayout } from './layouts/PublicLayout';
+import { PortalLayout } from './layouts/PortalLayout';
+import { AdminLayout } from './layouts/AdminLayout';
 
 // Public Pages
-import { HomePage } from './pages/public/HomePage';
-import { PhilosophyPage } from './pages/public/PhilosophyPage';
-import { MembershipPage } from './pages/public/MembershipPage';
-import { HowItWorksPage } from './pages/public/HowItWorksPage';
-import { DiscoverProvidersPage } from './pages/public/DiscoverProvidersPage';
-import { ProviderProfilePage } from './pages/public/ProviderProfilePage';
-import { FAQsPage } from './pages/public/FAQsPage';
-import { ContactPage } from './pages/public/ContactPage';
-import { JoinPage } from './pages/public/JoinPage';
-import { LoginPage } from './pages/public/LoginPage';
+import { LandingPage } from './pages/marketing/LandingPage';
+import { ServicesPage } from './pages/marketing/ServicesPage';
+import { ServiceDetailPage } from './pages/marketing/ServiceDetailPage';
+import { MaintenancePlansPage } from './pages/marketing/MaintenancePlansPage';
+import { AboutPage } from './pages/marketing/AboutPage';
+import { ContactPage } from './pages/marketing/ContactPage';
 
-// Member Portal
-import { MemberLayout } from './layouts/MemberLayout';
-import { MemberDashboardPage } from './pages/member/MemberDashboardPage';
-import { BookingJourneyPage } from './pages/member/BookingJourneyPage';
-import { BookingConfirmationPage } from './pages/member/BookingConfirmationPage';
-import { MyAppointmentsPage } from './pages/member/MyAppointmentsPage';
-import { MembershipManagementPage } from './pages/member/MembershipManagementPage';
-import { NotificationCentrePage } from './pages/member/NotificationCentrePage';
-import { AccountSettingsPage } from './pages/member/AccountSettingsPage';
+// Auth Pages
+import { LoginPage } from './pages/auth/LoginPage';
+import { RegisterPage } from './pages/auth/RegisterPage';
 
-// Provider Portal
-import { ProviderLayout } from './layouts/ProviderLayout';
-import { ProviderDashboardPage } from './pages/provider/ProviderDashboardPage';
-import { AvailabilityManagementPage } from './pages/provider/AvailabilityManagementPage';
-import { ProviderAppointmentsPage } from './pages/provider/ProviderAppointmentsPage';
-import { ProviderProfileEditorPage } from './pages/provider/ProviderProfileEditorPage';
+// Customer Portal Pages
+import { PortalDashboard } from './pages/customer/PortalDashboard';
+import { PortalBookingFlow } from './pages/customer/PortalBookingFlow';
+import { PortalRequests } from './pages/customer/PortalRequests';
+import { PortalRequestDetail } from './pages/customer/PortalRequestDetail';
+import { PortalEstimates } from './pages/customer/PortalEstimates';
+import { PortalProperties } from './pages/customer/PortalProperties';
+import { PortalMaintenance } from './pages/customer/PortalMaintenance';
+import { PortalPayments } from './pages/customer/PortalPayments';
+import { PortalProfile } from './pages/customer/PortalProfile';
 
-// Admin Portal
-import { AdminLayout } from './layouts/AdminLayout';
-import { AdminOverviewPage } from './pages/admin/AdminOverviewPage';
-import { AdminMembersPage } from './pages/admin/AdminMembersPage';
-import { AdminProvidersPage } from './pages/admin/AdminProvidersPage';
-import { AdminBookingsPage } from './pages/admin/AdminBookingsPage';
-import { AdminMembershipsPage } from './pages/admin/AdminMembershipsPage';
-import { AdminPaymentsPage } from './pages/admin/AdminPaymentsPage';
-import { AdminActivityPage } from './pages/admin/AdminActivityPage';
-
-// Scroll to top helper on route navigation
-const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
-  useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
-  return null;
-};
+// Admin Pages
+import { AdminOverview } from './pages/admin/AdminOverview';
+import { AdminCustomers } from './pages/admin/AdminCustomers';
+import { AdminServices } from './pages/admin/AdminServices';
+import { AdminBookings } from './pages/admin/AdminBookings';
+import { AdminWorkOrders } from './pages/admin/AdminWorkOrders';
+import { AdminTechnicians } from './pages/admin/AdminTechnicians';
+import { AdminEstimates } from './pages/admin/AdminEstimates';
+import { AdminSubscriptions } from './pages/admin/AdminSubscriptions';
+import { AdminPayments } from './pages/admin/AdminPayments';
+import { AdminSettings } from './pages/admin/AdminSettings';
 
 export const App: React.FC = () => {
-  return (
-    <DemoProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <LoadingScreen />
-        <ToastContainer />
+  const { initialLoadingShown } = useStore();
+  const [showLoading, setShowLoading] = useState(!initialLoadingShown);
 
+  return (
+    <>
+      {showLoading && (
+        <LoadingScreen onComplete={() => setShowLoading(false)} />
+      )}
+
+      <BrowserRouter>
         <Routes>
           {/* Public Website */}
-          <Route path="/" element={<HomePage />} />
-          <Route path="/philosophy" element={<PhilosophyPage />} />
-          <Route path="/membership" element={<MembershipPage />} />
-          <Route path="/how-it-works" element={<HowItWorksPage />} />
-          <Route path="/providers" element={<DiscoverProvidersPage />} />
-          <Route path="/providers/:providerId" element={<ProviderProfilePage />} />
-          <Route path="/faqs" element={<FAQsPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-          <Route path="/join" element={<JoinPage />} />
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:slug" element={<ServiceDetailPage />} />
+            <Route path="/maintenance-plans" element={<MaintenancePlansPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+          </Route>
+
+          {/* Auth */}
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
 
-          {/* Member Experience */}
-          <Route path="/member" element={<MemberLayout />}>
-            <Route index element={<MemberDashboardPage />} />
-            <Route path="book" element={<BookingJourneyPage />} />
-            <Route path="book/confirmation/:bookingId" element={<BookingConfirmationPage />} />
-            <Route path="appointments" element={<MyAppointmentsPage />} />
-            <Route path="membership" element={<MembershipManagementPage />} />
-            <Route path="notifications" element={<NotificationCentrePage />} />
-            <Route path="settings" element={<AccountSettingsPage />} />
+          {/* Customer Portal */}
+          <Route path="/portal" element={<PortalLayout />}>
+            <Route index element={<PortalDashboard />} />
+            <Route path="book" element={<PortalBookingFlow />} />
+            <Route path="requests" element={<PortalRequests />} />
+            <Route path="requests/:id" element={<PortalRequestDetail />} />
+            <Route path="estimates" element={<PortalEstimates />} />
+            <Route path="properties" element={<PortalProperties />} />
+            <Route path="maintenance" element={<PortalMaintenance />} />
+            <Route path="payments" element={<PortalPayments />} />
+            <Route path="profile" element={<PortalProfile />} />
           </Route>
 
-          {/* Provider Experience */}
-          <Route path="/provider" element={<ProviderLayout />}>
-            <Route index element={<ProviderDashboardPage />} />
-            <Route path="availability" element={<AvailabilityManagementPage />} />
-            <Route path="appointments" element={<ProviderAppointmentsPage />} />
-            <Route path="profile" element={<ProviderProfileEditorPage />} />
-          </Route>
-
-          {/* Administration Experience */}
+          {/* Administrative Operations Suite */}
           <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminOverviewPage />} />
-            <Route path="members" element={<AdminMembersPage />} />
-            <Route path="providers" element={<AdminProvidersPage />} />
-            <Route path="bookings" element={<AdminBookingsPage />} />
-            <Route path="memberships" element={<AdminMembershipsPage />} />
-            <Route path="payments" element={<AdminPaymentsPage />} />
-            <Route path="activity" element={<AdminActivityPage />} />
+            <Route index element={<AdminOverview />} />
+            <Route path="customers" element={<AdminCustomers />} />
+            <Route path="services" element={<AdminServices />} />
+            <Route path="bookings" element={<AdminBookings />} />
+            <Route path="work-orders" element={<AdminWorkOrders />} />
+            <Route path="technicians" element={<AdminTechnicians />} />
+            <Route path="estimates" element={<AdminEstimates />} />
+            <Route path="subscriptions" element={<AdminSubscriptions />} />
+            <Route path="payments" element={<AdminPayments />} />
+            <Route path="settings" element={<AdminSettings />} />
           </Route>
 
-          {/* Fallback */}
-          <Route path="*" element={<HomePage />} />
+          {/* Catch-all redirect */}
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
-
-        {/* Floating Demo Control Centre */}
-        <DemoControlPanel />
       </BrowserRouter>
-    </DemoProvider>
+    </>
   );
 };
 
