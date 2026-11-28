@@ -1,151 +1,73 @@
-import React, { useEffect, useState } from 'react';
-import { useStore } from '../../store/useStore';
+import React, { useState, useEffect } from 'react';
 
 interface LoadingScreenProps {
-  onComplete?: () => void;
+  onComplete: () => void;
 }
 
 export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
-  const { dismissInitialLoading } = useStore();
-  const [step, setStep] = useState(0);
-  const [isFadingOut, setIsFadingOut] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [fadingOut, setFadingOut] = useState(false);
 
   useEffect(() => {
-    // Stage 1: Brand mark fades in (100ms)
-    const t1 = setTimeout(() => setStep(1), 100);
-    // Stage 2: House outline draws itself (400ms)
-    const t2 = setTimeout(() => setStep(2), 450);
-    // Stage 3: Window lights up (850ms)
-    const t3 = setTimeout(() => setStep(3), 850);
-    // Stage 4: Tagline appears (1200ms)
-    const t4 = setTimeout(() => setStep(4), 1200);
-    // Stage 5: Fade out and complete (1700ms)
-    const t5 = setTimeout(() => {
-      setIsFadingOut(true);
-      setTimeout(() => {
-        dismissInitialLoading();
-        onComplete?.();
-      }, 350);
-    }, 1700);
+    // 1.2s smooth loading animation
+    const startTime = Date.now();
+    const duration = 1200;
 
-    return () => {
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
-      clearTimeout(t5);
-    };
-  }, [dismissInitialLoading, onComplete]);
+    const interval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      const currentProgress = Math.min(100, Math.floor((elapsed / duration) * 100));
+      setProgress(currentProgress);
 
-  const handleSkip = () => {
-    setIsFadingOut(true);
-    setTimeout(() => {
-      dismissInitialLoading();
-      onComplete?.();
-    }, 150);
-  };
+      if (elapsed >= duration) {
+        clearInterval(interval);
+        setFadingOut(true);
+        setTimeout(onComplete, 400);
+      }
+    }, 20);
+
+    return () => clearInterval(interval);
+  }, [onComplete]);
 
   return (
-    <div 
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-ivory transition-opacity duration-400 ease-out ${
-        isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+    <div
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-canvas transition-opacity duration-400 ${
+        fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="flex flex-col items-center max-w-sm px-6 text-center">
-        {/* Animated Brand Mark and House Illustration */}
-        <div className="relative w-28 h-28 flex items-center justify-center mb-6">
-          <svg 
-            viewBox="0 0 100 100" 
-            fill="none" 
-            xmlns="http://www.w3.org/2000/svg" 
-            className="w-full h-full text-forest"
-          >
-            {/* House Outline Animated Stroke */}
-            <path 
-              d="M15 48L50 18L85 48V82H15V48Z" 
-              stroke="#344D3B" 
-              strokeWidth="2.5" 
-              strokeLinecap="round" 
-              strokeLinejoin="round"
-              className="transition-all duration-700 ease-out"
-              style={{
-                strokeDasharray: 260,
-                strokeDashoffset: step >= 2 ? 0 : 260,
-              }}
-            />
+      {/* Decorative subtle ambient shapes */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-surface/70 blur-3xl animate-float-slow" />
+        <div className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full bg-sage-subtle blur-3xl" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full border border-surface/50 pointer-events-none opacity-40" />
+      </div>
 
-            {/* Victor Craftsmanship Chevron */}
-            <path 
-              d="M38 52L50 67L62 52" 
-              stroke="#344D3B" 
-              strokeWidth="2.8" 
-              strokeLinecap="round" 
-              strokeLinejoin="round"
-              className="transition-all duration-500 ease-out"
-              style={{
-                strokeDasharray: 60,
-                strokeDashoffset: step >= 2 ? 0 : 60,
-                opacity: step >= 2 ? 1 : 0
-              }}
-            />
-
-            {/* Hearth Window that lights up */}
-            <rect 
-              x="43" 
-              y="33" 
-              width="14" 
-              height="12" 
-              rx="2"
-              className="transition-all duration-600 ease-in-out"
-              fill={step >= 3 ? '#B77F67' : 'transparent'}
-              stroke="#344D3B"
-              strokeWidth="2"
-              style={{
-                opacity: step >= 2 ? 1 : 0,
-                filter: step >= 3 ? 'drop-shadow(0 0 6px rgba(183,127,103,0.6))' : 'none'
-              }}
-            />
-          </svg>
+      <div className="relative z-10 flex flex-col items-center text-center px-6">
+        {/* Monogram emblem */}
+        <div className="w-14 h-14 rounded-2xl bg-forest flex items-center justify-center mb-6 shadow-elevated border border-forest-light">
+          <span className="font-serif text-2xl text-champagne font-bold">M</span>
         </div>
 
         {/* Wordmark */}
-        <div 
-          className={`transition-all duration-500 transform ${
-            step >= 1 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'
-          }`}
-        >
-          <h1 className="font-serif text-3xl md:text-4xl font-bold text-charcoal tracking-tight">
-            Honest Victor
-          </h1>
-          <p className="text-xs uppercase tracking-widest text-sage font-bold mt-1">
-            California Property Care
-          </p>
-        </div>
+        <h1 className="font-serif text-4xl md:text-5xl tracking-tight text-forest mb-3">
+          MUSELINE
+        </h1>
 
-        {/* Progress Line */}
-        <div className="w-48 h-0.5 bg-stone-light rounded-full mt-7 overflow-hidden">
-          <div 
-            className="h-full bg-forest transition-all duration-1000 ease-out"
-            style={{ width: `${Math.min(100, step * 25)}%` }}
+        {/* Editorial Tagline */}
+        <p className="font-editorial text-xs md:text-sm tracking-[0.2em] uppercase text-charcoal-muted mb-8">
+          Where creativity finds its community.
+        </p>
+
+        {/* Champagne Progress Indicator */}
+        <div className="w-48 h-[2px] bg-surface rounded-full overflow-hidden relative">
+          <div
+            className="h-full bg-champagne transition-all duration-75 ease-out rounded-full"
+            style={{ width: `${progress}%` }}
           />
         </div>
 
-        {/* Tagline */}
-        <p 
-          className={`text-sm text-charcoal-secondary font-medium mt-4 transition-all duration-500 ${
-            step >= 4 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
-          }`}
-        >
-          Making home care feel effortless.
-        </p>
-
-        {/* Skip Button */}
-        <button 
-          onClick={handleSkip}
-          className="mt-8 text-xs text-charcoal-muted hover:text-forest transition-colors py-1 px-3 rounded"
-        >
-          Skip intro →
-        </button>
+        <span className="mt-3 font-editorial text-[10px] text-charcoal-subtle uppercase tracking-widest">
+          {progress < 100 ? `Loading Studio ${progress}%` : 'Ready'}
+        </span>
       </div>
     </div>
   );

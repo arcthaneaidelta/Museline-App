@@ -7,53 +7,80 @@ export default {
   theme: {
     extend: {
       colors: {
-        porcelain: '#F7F6F1',
-        ivory: '#F0EFE8',
+        canvas: '#F7F5F0',
+        surface: '#EAE5DB',
+        'surface-elevated': '#FFFFFF',
         forest: {
-          DEFAULT: '#344D3B',
-          hover: '#293D2F',
-          dark: '#1F2E23',
-          light: '#42624B'
+          DEFAULT: '#263A35',
+          dark: '#1C2B27',
+          light: '#354E48',
+          subtle: '#3C5851',
         },
         sage: {
-          DEFAULT: '#718574',
-          light: '#E7EDE5',
-          dark: '#586A5B'
+          DEFAULT: '#B7C4B4',
+          light: '#D5DFD3',
+          dark: '#93A490',
+          subtle: '#EAF0E9',
         },
-        sand: '#E9E2D5',
-        clay: '#B77F67',
-        stone: {
-          light: '#E8E6DF',
-          DEFAULT: '#D5D2C8',
-          dark: '#8C8980'
+        clay: {
+          DEFAULT: '#B77C68',
+          light: '#CE9A89',
+          dark: '#9C614E',
+          subtle: '#F6EBE7',
         },
         charcoal: {
-          DEFAULT: '#282B28',
-          secondary: '#72766F',
-          muted: '#969991'
+          DEFAULT: '#252923',
+          muted: '#52594E',
+          subtle: '#788174',
         },
-        status: {
-          success: '#557A5D',
-          warning: '#B58A50',
-          error: '#B45F58',
-          info: '#647A83'
-        }
+        champagne: {
+          DEFAULT: '#C9AD84',
+          light: '#E6D7BD',
+          dark: '#A6885C',
+          subtle: '#F9F4EB',
+        },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', 'Cambria', 'serif'],
-        sans: ['Manrope', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-      },
-      boxShadow: {
-        'subtle': '0 2px 8px -2px rgba(40, 43, 40, 0.05), 0 1px 4px -1px rgba(40, 43, 40, 0.03)',
-        'card': '0 4px 20px -4px rgba(40, 43, 40, 0.07)',
-        'elevated': '0 12px 32px -8px rgba(40, 43, 40, 0.12)',
-        'modal': '0 24px 48px -12px rgba(40, 43, 40, 0.2)'
+        serif: ['"DM Serif Display"', 'Playfair Display', 'Georgia', 'serif'],
+        sans: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+        editorial: ['"DM Sans"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
-        'brand': '10px',
-        'brand-lg': '16px',
-        'brand-xl': '24px',
-      }
+        'card': '18px',
+        'btn': '11px',
+        'input': '10px',
+        'modal': '20px',
+      },
+      boxShadow: {
+        'subtle': '0 2px 10px rgba(37, 41, 35, 0.04)',
+        'elevated': '0 8px 30px rgba(37, 41, 35, 0.07)',
+        'modal': '0 20px 60px rgba(37, 41, 35, 0.12)',
+        'glow-champagne': '0 0 25px rgba(201, 173, 132, 0.25)',
+      },
+      keyframes: {
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        floatSlow: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
+        },
+      },
+      animation: {
+        'fade-in': 'fadeIn 0.3s ease-out forwards',
+        'fade-in-up': 'fadeInUp 0.4s ease-out forwards',
+        'float-slow': 'floatSlow 6s ease-in-out infinite',
+        'shimmer': 'shimmer 2s infinite linear',
+      },
     },
   },
   plugins: [],

@@ -1,12 +1,11 @@
 {
-  "name": "demo",
+  "name": "museline",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -22,15 +21,14 @@
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.9.0",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
-    "autoprefixer": "^10.7.0",
-    "oxlint": "^1.94.0",
-    "postcss": "^8.5.33",
+    "@types/node": "^22.13.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",
-    "typescript": "~7.0.2",
-    "vite": "^8.4.0"
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0"
   }
 }
